@@ -4,7 +4,7 @@ import re
 import numpy as np
 import matplotlib.pyplot as plt
 from stable_baselines3 import PPO, A2C, DQN, SAC, TD3  # 根据你训练的算法选
-from new_src.my_env import ShipRLTuneLOSPIDEnv as ShipPathFollowingEnv # 改成你 env 的文件名
+from my_env import ShipRLTuneLOSPIDEnv as ShipPathFollowingEnv # 改成你 env 的文件名
 
 
 
