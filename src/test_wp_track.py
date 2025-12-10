@@ -37,10 +37,6 @@ def sb3_wp_track(model_name,
         
         if 'sac' in model_file.lower():
             model = SAC.load(model_path)
-        elif 'td3' in model_file.lower():
-            model = TD3.load(model_path)
-        elif 'a2c' in model_file.lower():
-            model = A2C.load(model_path)
         elif 'dqn' in model_file.lower():
             model = DQN.load(model_path)
         else:
