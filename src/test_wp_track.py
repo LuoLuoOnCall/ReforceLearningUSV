@@ -3,8 +3,8 @@ import os
 import re
 import numpy as np
 import matplotlib.pyplot as plt
-from stable_baselines3 import PPO, A2C, DQN, SAC, TD3  # 根据你训练的算法选
-from my_env import ShipRLTuneLOSPIDEnv as ShipPathFollowingEnv # 改成你 env 的文件名
+from stable_baselines3 import PPO, DQN, SAC
+from my_env import ShipRLTuneLOSPIDEnv as ShipPathFollowingEnv 
 
 
 
@@ -26,7 +26,7 @@ def sb3_wp_track(model_name,
 
     print(f"找到 {len(model_files)} 个模型: {model_files}")
 
-    # 小船轮廓（和你原来完全一样）
+    
     x_ship = np.array([-0.5, -0.5, 0.25, 0.5, 0.25, -0.5, -0.5, 0.5, 0.25, 0, 0])
     y_ship = 16.1 / 230 * np.array([-1, 1, 1, 0, -1, -1, 0, 0, 1, 1, -1])
 
@@ -34,7 +34,7 @@ def sb3_wp_track(model_name,
         model_path = os.path.join(model_dir, model_file)
         print(f"\n正在测试: {model_file}")
 
-        # 自动识别算法（支持 PPO/A2C/SAC/TD3/DQN）
+        
         if 'sac' in model_file.lower():
             model = SAC.load(model_path)
         elif 'td3' in model_file.lower():
@@ -46,7 +46,6 @@ def sb3_wp_track(model_name,
         else:
             model = PPO.load(model_path)  # 默认 PPO
 
-        # 创建环境（和你原来参数完全一致）
         env = ShipPathFollowingEnv(
             train_test_flag=1,
             wind_flag=wind_flag, wind_speed=wind_speed, wind_dir=wind_dir,
@@ -62,18 +61,18 @@ def sb3_wp_track(model_name,
         done = False
 
         while not done:
-            action, _states = model.predict(obs, deterministic=True)  # 关键！deterministic
+            action, _states = model.predict(obs, deterministic=True) 
             obs, reward, terminated, truncated, info = env.step(action)
             done = terminated or truncated
 
-        # === 画图（和你原来一模一样）===
+        # === 画图===
         plt.figure(figsize=(10, 8))
         plt.plot(env.x_traj, env.y_traj, 'b-', linewidth=2, label='实际航迹')
         plt.plot(xdes, ydes, 'g--', linewidth=2, label='期望轨迹')
         plt.scatter(x_wp, y_wp, c='red', s=80, label='航路点', zorder=5)
         plt.plot(x_wp[0], y_wp[0], 'ro', markersize=12, label='起点')
 
-        # 画小船（每隔一段画一次）
+        # 画小船
         m = 9
         indices = np.linspace(0, len(env.x_traj)-1, m, dtype=int)
         for i in indices[1:]:
@@ -90,7 +89,7 @@ def sb3_wp_track(model_name,
         plt.ylabel("Y / Lpp")
         plt.axis('equal')
         plt.grid(True, linewidth=1)
-        plt.gca().invert_yaxis()  # Y 轴反转（船舶坐标系习惯）
+        plt.gca().invert_yaxis()  # Y 轴反转
         plt.legend(loc='upper right')
 
         # 标题和保存
